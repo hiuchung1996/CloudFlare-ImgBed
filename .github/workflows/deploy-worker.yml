@@ -66,7 +66,7 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         run: npm ci --workspace=@cloudflare-imgbed/common --workspace=@cloudflare-imgbed/worker --omit=dev
 
-        # 1.1 設定 opencc-cli 的 node_modules 快取
+        # 1. 設定 opencc-cli 的 node_modules 快取
       - name: Cache OpenCC CLI
         id: cache-opencc
         uses: actions/cache@v6
@@ -76,7 +76,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-opencc-
 
-      # 1.2 未命中快取才跑 npm install，否則 0 秒跳過
+        # 2. 未命中快取才跑 npm install，否則 0 秒跳過
       - name: Auto Patch & s2t for Upstream Build
         if: steps.check.outputs.skip != 'true'
         run: |
